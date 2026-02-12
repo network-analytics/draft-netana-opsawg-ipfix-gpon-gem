@@ -5,8 +5,8 @@
 OPSAWG                                                           T. Graf
 Internet-Draft                                                  Swisscom
 Intended status: Standards Track                                H. Zheng
-Expires: 3 August 2026                               Huawei Technologies
-                                                         30 January 2026
+Expires: 16 August 2026                              Huawei Technologies
+                                                        12 February 2026
 
 
 Export of Gigabit Passive Optical Network Encapsulation Mode in IP Flow
@@ -35,7 +35,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 August 2026.
+   This Internet-Draft will expire on 16 August 2026.
 
 Copyright Notice
 
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 1]
+Graf & Zheng             Expires 16 August 2026                 [Page 1]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
 Table of Contents
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 2]
+Graf & Zheng             Expires 16 August 2026                 [Page 2]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
                                GEM Frame
@@ -165,9 +165,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 3]
+Graf & Zheng             Expires 16 August 2026                 [Page 3]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
    *  Data Record
@@ -221,9 +221,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 4]
+Graf & Zheng             Expires 16 August 2026                 [Page 4]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
 4.  Sample Use Cases
@@ -277,9 +277,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 5]
+Graf & Zheng             Expires 16 August 2026                 [Page 5]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
       +-------+--------------------------------+
@@ -333,9 +333,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 6]
+Graf & Zheng             Expires 16 August 2026                 [Page 6]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
    ElementID:  TBD1
@@ -366,7 +366,7 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
    ElementID:  TBD2
 
    Description:  The 12-bit GEM Port-ID field defined in Section 8.3.1
-      of [itu-g984-3] associated with ingress interface.
+      of [itu-g984-3] associated with an ingress interface.
 
    Abstract Data Type:  unsigned16
 
@@ -384,14 +384,14 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
    ElementID:  TBD2
 
    Description:  The 12-bit GEM Port-ID field defined in Section 8.3.1
-      of [itu-g984-3] associated with egress interface.
+      of [itu-g984-3] associated with an egress interface.
 
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 7]
+Graf & Zheng             Expires 16 August 2026                 [Page 7]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
    Abstract Data Type:  unsigned16
@@ -445,9 +445,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 8]
+Graf & Zheng             Expires 16 August 2026                 [Page 8]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
    +-------+----------------------------------------------------------+
@@ -477,8 +477,8 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 6.  Acknowledgements
 
    The authors would like to thank Paul Aitken and Nuno André for their
-   review and valuable comments, and xxx for the implementation and
-   validation.
+   review and valuable comments, and Xiao Chen, Jian Ping Zhang and
+   Jiale Li for the implementation and validation.
 
 7.  Implementation Status
 
@@ -493,7 +493,7 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
    *  egressGponGemPortId
 
-   The implementation will be validated in an upcoming IETF hackathon.
+   The implementation will be validated at IETF 125 hackathon.
 
 
 
@@ -501,9 +501,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                 [Page 9]
+Graf & Zheng             Expires 16 August 2026                 [Page 9]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
 8.  Security Considerations
@@ -557,9 +557,9 @@ Internet-Draft           IPFIX Export G-PON GEM             January 2026
 
 
 
-Graf & Zheng              Expires 3 August 2026                [Page 10]
+Graf & Zheng             Expires 16 August 2026                [Page 10]
 
-Internet-Draft           IPFIX Export G-PON GEM             January 2026
+Internet-Draft           IPFIX Export G-PON GEM            February 2026
 
 
 9.2.  Informative References
@@ -613,4 +613,4 @@ Authors' Addresses
 
 
 
-Graf & Zheng              Expires 3 August 2026                [Page 11]
+Graf & Zheng             Expires 16 August 2026                [Page 11]

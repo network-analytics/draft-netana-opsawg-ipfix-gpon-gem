@@ -46,7 +46,7 @@
       </address>
     </author>
 
-    <date day="30" month="January" year="2026"/>
+    <date day="12" month="February" year="2026"/>
 
     <area>Operations and Management</area>
 
@@ -409,7 +409,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Description:</dt>
 
             <dd>The 12-bit GEM Port-ID field defined in Section 8.3.1 of
-						<xref target="itu-g984-3"/> associated with ingress
+						<xref target="itu-g984-3"/> associated with an ingress
 						interface.</dd>
           </dl>
 
@@ -457,7 +457,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Description:</dt>
 
             <dd>The 12-bit GEM Port-ID field defined in Section 8.3.1 of
-						<xref target="itu-g984-3"/> associated with egress
+						<xref target="itu-g984-3"/> associated with an egress
 						interface.</dd>
           </dl>
 
@@ -546,9 +546,8 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
     <section anchor="Acknowledgements" title="Acknowledgements">
       <t>The authors would like to thank Paul Aitken and Nuno André for
-			their review and valuable comments, and xxx for the implementation
-			and validation.
-			</t>
+			their review and valuable comments, and Xiao Chen, Jian Ping
+			Zhang and Jiale Li for the implementation and validation.</t>
     </section>
 
     <section anchor="Implementation" title="Implementation Status">
@@ -565,7 +564,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <t>egressGponGemPortId</t>
           </list></t>
 
-        <t>The implementation will be validated in an upcoming IETF
+        <t>The implementation will be validated at IETF 125
 				hackathon.</t>
       </section>
     </section>
