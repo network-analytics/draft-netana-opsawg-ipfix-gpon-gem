@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rfc SYSTEM "rfc2629.dtd">
+<?rfc toc="yes"?>
+<?rfc tocompact="yes"?>
+<?rfc tocdepth="3"?>
+<?rfc tocindent="yes"?>
+<?rfc symrefs="yes"?>
+<?rfc sortrefs="yes"?>
+<?rfc comments="yes"?>
+<?rfc inline="yes"?>
+<?rfc compact="yes"?>
+<?rfc subcompact="no"?>
+<rfc category="std" docName="draft-ietf-opsawg-ipfix-gpon-gem-03"
+     ipr="trust200902">
+  <front>
+    <title
+    abbrev="IPFIX Export G-PON GEM">Export of Gigabit Passive Optical
+    Network Encapsulation Mode in IP Flow Information Export
+    (IPFIX)</title>
+
+    <author fullname="Thomas Graf" initials="T" surname="Graf">
+      <organization>Swisscom</organization>
+
+      <address>
+        <postal>
+          <street>Binzring 17</street>
+          <city>Zurich</city>
+          <code>8045</code>
+          <country>Switzerland</country>
+        </postal>
+        <email>thomas.graf@swisscom.com</email>
+      </address>
+    </author>
+
+    <author initials="H." surname="Zheng" fullname="Haomian Zheng">
+      <organization showOnFrontPage="true">Huawei Technologies</organization>
+      <address>
+        <postal>
+          <street>H1, Huawei Xiliu Beipo Village, Songshan Lake</street>
+          <city>Dongguan</city>
+          <region>Guangdong</region>
+          <code>523808</code>
+          <country>China</country>
+        </postal>
+        <email>zhenghaomian@huawei.com</email>
+      </address>
+    </author>
+
+    <date day="16" month="May" year="2026"/>
+
+    <area>Operations and Management</area>
+
+    <workgroup>OPSAWG</workgroup>
+
+    <abstract>
+      <t>This document introduces new IP Flow Information Export (IPFIX)
+      Information Elements to identify a set of G-PON Encapsulation
+      Method entities in the Passive Optical Transport of
+      the Optical Distribution Network.</t>
+    </abstract>
+  </front>
+
+  <middle>
+    <section anchor="Introduction" title="Introduction">
+      <t>The G-PON Encapsulation Method (GEM) data plane header defined
+      in Section 8.3.1 of <xref target="itu-g984-3"/> and XG-PON
+      Encapsulation Method (XGEM) data plane header defined in
+      Section 9.1.2 of <xref target="itu-g9804-2"/> facilitates the
+      framing, error control, encryption keying, payload type
+			identification and payload separation in the Optical Distribution
+			Network. It is being used in the Optical Distribution Network
+			between the Optical Line Termination (OLT) at the network operator
+			and the Optical Network Unit (ONU), Optical Network Terminal (ONT)
+			at the end user in the passive optical transport within the
+			broadband access domain.</t>
+
+      <t>IPFIX is widely applied in the broadband access domain to gain
+      visibility into the forwarding and data plane. However, that
+      visibility is today constraint to the ethernet, IP and application
+      transport properties of the data plane.</t>
+      
+      <t>This document specifies two IPFIX Information Elements (IEs)
+      to facilitate visibility in the GEM and XGEM data plane.</t>
+
+      <t>Figure 1 shows the GEM frame, the GEM header and its
+      properties.</t>
+
+      <t><figure>
+         <artwork><![CDATA[
+            
+                            GEM Frame
+     |<------------------------------------------------------>|
+     |                                                        |
+     +--------------+-----------------------------------------+
+     |  GEM Header  |              GEM Payload                |
+     +--------------+-----------------------------------------+
+    /               |                                                    
+   /                 --------------\                     
+  /                                 --------------\                                  
+ /                                                 -----------\
+v                                                              v   
++----------------+----------------+---------+------------------+         
+| PLI            | Port-ID        | PTI     |  HEC             |         
+| (12-bits)      | (12-bits)      | (3-bits)|  (13-bits)       |         
++----------------+----------------+---------+------------------+      
+
+  Figure 1: G.984.3 GEM header and frame structure
+      ]]></artwork>
+      </figure></t>
+
+      <t>Figure 2 shows the XGEM frame, the XGEM header and its
+      properties.</t>
+
+      <t><figure>
+         <artwork><![CDATA[
+            
+                            XGEM Frame
+     |<------------------------------------------------------>|
+     |                                                        |
+     +--------------+-----------------------------------------+
+     |  XGEM Header |             XGEM Payload                |
+     +--------------+-----------------------------------------+
+    /               |                                                    
+   /                 --------------\                     
+  /                                 --------------\                                  
+ /                                                 ---------------\
+v                                                                  v   
++----------+----------+-------------+----------+--------+----------+
+| PLI      | Key index| XGEM Port-ID| Options  | LF     | HEC      |
+| (14-bits)| (2-bits) | (16-bits)   | (18-bits)| (1-bit)| (13-bits)|      
++----------+----------+-------------+----------+--------+----------+
+
+  Figure 2: G.9804.2 XGEM header and frame structure
+      ]]></artwork>
+      </figure></t>
+
+      <t>These IEs are used to export the GEM resp. XGEM Port-ID and PTI
+      to enable the distinction between user service and user and OAM 
+      application frames.</t>
+
+      <t>Some examples are provided in Appendix A.</t>
+    </section>
+
+    <section anchor="Anotation" title="Terminology">
+      <t>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL",
+      "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", 
+      "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to
+      be interpreted as described in BCP 14 <xref target="RFC2119"/>
+      <xref target="RFC8174"/> when, and only when, they appear in all
+      capitals, as shown here.</t>
+
+      <t>This document makes use of the terms defined in <xref
+      target="RFC7011"/>, <xref target="itu-g984-3"/>, and <xref
+      target="itu-g9804-1"/>.</t>
+
+      <t>The following terms are used as defined in <xref
+      target="RFC7011"/>:</t>
+
+      <t><list style="symbols">
+          <t>IPFIX</t>
+
+          <t>IPFIX Information Elements</t>
+
+          <t>Template</t>
+
+          <t>Template Record</t>
+
+          <t>Options Template</t>
+
+          <t>Options Template Record</t>
+
+          <t>Data Record</t>
+
+          <t>Data Set</t>
+        </list></t>
+
+      <t>The following terms are used as defined in <xref
+      target="itu-g9804-1"/>:</t>
+
+      <t><list style="symbols">
+          <t>Optical Access Network (OAN)</t>
+
+          <t>Optical Distribution Network (ODN)</t>
+
+          <t>Optical Line Termination (OLT)</t>
+
+          <t>Optical Network Termination (ONT)</t>
+
+          <t>Optical Network Unit (ONU)</t>
+
+          <t>Gigabit-capable Passive Optical Network (G-PON)</t>
+          
+          <t>10-Gigabit Passive Optical Network (XG-PON)</t>
+
+          <t>10-Gigabit-capable PON encapsulation method (XGEM) port</t>
+        </list></t>
+
+      <t>The following terms are used as defined in <xref
+      target="itu-g984-3"/>:</t>
+
+      <t><list style="symbols">
+          <t>G-PON Encapsulation Method (GEM)</t>
+
+          <t>GEM Port</t>
+        </list></t>
+    </section>
+
+    <section anchor="IE" title="New IPFIX G-PON GEM Elements">
+      <t>This section specifies the new IPFIX G-PON GEM IEs.<list
+          style="hanging">
+          <t hangText="ingressGponGemPti"><vspace blankLines="0"/> 3-bit
+          GEM PTI content type field defined in Section 8.3.1 of <xref
+          target="itu-g984-3"/> associated with ingress interface. The
+          values are encoded in the 3 least significant bits of the IE.
+          </t>
+
+          <t hangText="egressGponGemPti"><vspace blankLines="0"/> 3-bit
+          GEM PTI content type field defined in Section 8.3.1 of <xref
+          target="itu-g984-3"/> associated with egress interface. The
+          values are encoded in the 3 least significant bits of the IE.
+          </t>
+
+          <t hangText="ingressGponGemPortId"><vspace blankLines="0"/>
+          12-bit GEM Port-ID field defined in Section 8.3.1 of <xref
+          target="itu-g984-3"/> and XGEM Port-ID field in Section 9.1.2
+          of <xref target="itu-g9804-2"/> associated with ingress
+          interface. The values are encoded in the 12 least significant
+          bits of the IE.
+          </t>
+
+          <t hangText="egressGponGemPortId"><vspace blankLines="0"/>
+          12-bit GEM Port-ID field defined in Section 8.3.1 of <xref
+          target="itu-g984-3"/> and XGEM Port-ID field in Section 9.1.2
+          of <xref target="itu-g9804-2"/> associated with egress
+          interface. The values are encoded in the 12 least significant
+          bits of the IE.
+          </t>
+        </list></t>
+    </section>
+
+    <section anchor="Sample-Use-Cases" title="Sample Use Cases">
+      <t>The IPFIX IEs ingressGponGemPti (TBD1),
+      egressGponGemPti (TBD2), ingressGponGemPortId (TBD3),
+      egressGponGemPortId (TBD4), sourceMacAddress (56),
+      destinationMacAddress (80), ingressInterface (10),
+      egressInterface (14) and forwardingStatus (89)<xref
+      target="RFC5102"/> <xref target="RFC7270"/> <xref
+      target="IANA-IPFIX"/>, and some existing counter information <xref
+      target="IANA-IPFIX"/> providing answers to the following questions
+      (among others):</t>
+
+      <t><list style="symbols">
+          <t>How many user or OAM data fragments are forwarded or
+          dropped to which ONU on which egress interface and
+          GEM Port-ID?</t>
+
+          <t>If dropped, for which reasons?</t>
+        </list></t>
+
+      <t>The received ONU frames on an OLT are mapped and forwarded
+      depending on GEM Port-ID to a dot1qVlanId (243) and dot1qPriority
+      (244) upstream to the provider network.</t>
+    </section>
+
+    <section anchor="IANA" title="IANA Considerations">
+      <t>Note to the RFC-Editor:</t>
+
+      <t><list style="symbols">
+          <t>Please replace TBD1 - TBD4 with the values allocated by
+          IANA</t>
+
+          <t>Please replace the [RFC-to-be] with the RFC number assigned
+          to this document</t>
+        </list></t>
+
+      <section anchor="sec-new-ies"
+               title="New IPFIX G-PON GEM Information Elements">
+        <t>This document requests IANA to add new IEs (<xref
+        target="sec-new-ies"/>) to the "IPFIX Information Elements"
+        registry <xref target="RFC7012"/> available at <xref
+        target="IANA-IPFIX"/>.</t>
+
+        <t>Table 1 lists the new G-PON GEM IEs:</t>
+
+        <t><figure>
+            <artwork><![CDATA[
+
+     +-------+--------------------------------+
+     |Element|              Name              |
+     |   ID  |                                |
+     +-------+--------------------------------+
+     | TBD1  | ingressGponGemPti              |
+     |       |                                |
+     +-------+--------------------------------+
+     | TBD2  | egressGponGemPti               |
+     |       |                                |
+     +-------+--------------------------------+
+     | TBD3  | ingressGponGemPortId           |
+     |       |                                |
+     +-------+--------------------------------+
+     | TBD4  | egressGponGemPortId            |
+     |       |                                |
+     +-------+--------------------------------+
+
+Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
+       ]]></artwork>
+          </figure></t>
+
+        <section anchor="IANAingressGponGemPti"
+        title="ingressGponGemPti">
+          <dl>
+            <dt>Name:</dt>
+
+            <dd>ingressGponGemPti</dd>
+          </dl>
+
+          <dl>
+            <dt>ElementID:</dt>
+
+            <dd>TBD1</dd>
+          </dl>
+
+          <dl>
+            <dt>Description:</dt>
+
+            <dd>Values for this Information Element are listed in the
+            "G-PON Encapsulation Method PTI" subregistry, see <xref
+            target="IANA-IPFIX"/>.</dd>
+          </dl>
+
+          <dl>
+            <dt>Abstract Data Type:</dt>
+
+            <dd>unsigned8</dd>
+          </dl>
+
+          <dl>
+            <dt>Data Type Semantics:</dt>
+
+            <dd>flags</dd>
+          </dl>
+
+          <dl>
+            <dt>Range:</dt>
+
+            <dd>The valid range is 0-7.</dd>
+          </dl>
+
+          <dl>
+            <dt>Additional Information:</dt>
+
+            <dd>See the assigned types in [IPFIX G-PON Encapsulation
+            Method PTI Subregistry] associated with ingress interface.
+            The values are encoded in the 3 least significant bits of
+            the IE.</dd>
+
+            <dt>Note to IANA:</dt>
+
+            <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
+            Subregistry] with the URL of the IANA subregistry.</dd>            
+          </dl>
+
+          <dl>
+            <dt>Reference:</dt>
+
+            <dd>[RFC-to-be]</dd>
+          </dl>
+        </section>
+
+        <section anchor="IANAegressGponGemPti"
+        title="egressGponGemPti">
+          <dl>
+            <dt>Name:</dt>
+
+            <dd>ingressGponGemPti</dd>
+          </dl>
+
+          <dl>
+            <dt>ElementID:</dt>
+
+            <dd>TBD1</dd>
+          </dl>
+
+          <dl>
+            <dt>Description:</dt>
+
+            <dd>Values for this Information Element are listed in the
+            "G-PON Encapsulation Method PTI" subregistry, see <xref
+            target="IANA-IPFIX"/>.</dd>
+          </dl>
+
+          <dl>
+            <dt>Abstract Data Type:</dt>
+
+            <dd>unsigned8</dd>
+          </dl>
+
+          <dl>
+            <dt>Data Type Semantics:</dt>
+
+            <dd>flags</dd>
+          </dl>
+
+          <dl>
+            <dt>Range:</dt>
+
+            <dd>The valid range is 0-7.</dd>
+          </dl>
+
+          <dl>
+            <dt>Additional Information:</dt>
+
+            <dd>See the assigned types in [IPFIX G-PON Encapsulation
+            Method PTI Subregistry] associated with egress interface.
+            The values are encoded in the 3 least significant bits of
+            the IE.</dd>
+
+            <dt>Note to IANA:</dt>
+
+            <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
+            Subregistry] with the URL of the IANA subregistry.</dd>            
+          </dl>
+
+          <dl>
+            <dt>Reference:</dt>
+
+            <dd>[RFC-to-be]</dd>
+          </dl>
+        </section>
+
+        <section anchor="IANAingressGponGemPortId"
+        title="ingressGponGemPortId">
+          <dl>
+            <dt>Name:</dt>
+
+            <dd>ingressGponGemPortId</dd>
+          </dl>
+
+          <dl>
+            <dt>ElementID:</dt>
+
+            <dd>TBD2</dd>
+          </dl>
+
+          <dl>
+            <dt>Description:</dt>
+
+            <dd>The 12-bit GEM Port-ID field defined in Section 8.3.1 of
+            <xref target="itu-g984-3"/> and XGEM Port-ID field in
+            Section 9.1.2 <xref target="itu-g9804-2"/> associated with
+            an ingress interface.</dd>
+          </dl>
+
+          <dl>
+            <dt>Abstract Data Type:</dt>
+
+            <dd>unsigned16</dd>
+          </dl>
+
+          <dl>
+            <dt>Data Type Semantics:</dt>
+
+            <dd>identifier</dd>
+          </dl>
+
+          <dl>
+            <dt>Additional Information:</dt>
+
+            <dd>The values are encoded in the 12 least significant bits
+            of the IE.</dd>        
+          </dl>
+
+          <dl>
+            <dt>Reference:</dt>
+
+            <dd>[RFC-to-be]</dd>
+          </dl>
+        </section>
+
+        <section anchor="IANAegressGponGemPortId"
+        title="egressGponGemPortId">
+          <dl>
+            <dt>Name:</dt>
+
+            <dd>ingressGponGemPortId</dd>
+          </dl>
+
+          <dl>
+            <dt>ElementID:</dt>
+
+            <dd>TBD2</dd>
+          </dl>
+
+          <dl>
+            <dt>Description:</dt>
+
+            <dd>The 12-bit GEM Port-ID field defined in Section 8.3.1 of
+            <xref target="itu-g984-3"/> and XGEM Port-ID field in
+            Section 9.1.2 <xref target="itu-g9804-2"/> associated with
+            an egress interface.</dd>
+          </dl>
+
+          <dl>
+            <dt>Abstract Data Type:</dt>
+
+            <dd>unsigned16</dd>
+          </dl>
+
+          <dl>
+            <dt>Data Type Semantics:</dt>
+
+            <dd>identifier</dd>
+          </dl>
+
+          <dl>
+            <dt>Additional Information:</dt>
+
+            <dd>The values are encoded in the 12 least significant bits
+            of the IE.</dd>        
+          </dl>
+
+          <dl>
+            <dt>Reference:</dt>
+
+            <dd>[RFC-to-be]</dd>
+          </dl>
+        </section>
+
+        <section anchor="IANAgponGemPortIdSubregistry"
+             title="G-PON Encapsulation Method PTI Subregistry">
+          <t>This document requests IANA to create a new subregistry
+          called "IPFIX G-PON Encapsulation Method PTI" under the
+          "IPFIX Information Elements" registry <xref
+          target="RFC7012"/> available at <xref
+          target="IANA-IPFIX"/>.</t>
+
+          <t>The allocation policy of this new subregistry is Expert
+          Review (Section 4.5 of <xref target="RFC8126"/>).</t>
+
+          <t>The designated experts for this registry should be
+          familiar with the G-PON Encapsulation Method. The
+          guidelines that are being followed by the designated experts
+          for the IPFIX registry should be followed for this
+          subregistry. In particular, criteria that should be applied
+          by the designated experts include to monitor the G-PON
+          Encapsulation Method related activities at ITU-T and mirror
+          the GEM PTI content type fields into this registry. Hence,
+          keeping both registries in sync.</t>
+
+          <t>Initial values in the registry are defined in Table 2
+          and reflect the 3-bit GEM PTI content type field defined in
+          Section 8.3.1 of <xref target="itu-g984-3"/>.</t>
+
+          <t><figure>
+            <artwork><![CDATA[
+
++-------+----------------------------------------------------------+
+| Value |       GEM PTI Content Type Meaning         | Additional  |
+|       |                                            | Information |
++-------+----------------------------------------------------------+
+|  000  | User data fragment, not the end of a frame | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  001  | User data fragment, end of a frame         | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  010  | Reserved                                   | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  011  | Reserved                                   | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  100  | GEM OAM, not the end of a frame            | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  101  | GEM OAM, end of a frame                    | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  110  | Reserved                                   | [RFC-to-be] |
++-------+----------------------------------------------------------+
+|  111  | Reserved                                   | [RFC-to-be] |
++-------+----------------------------------------------------------+
+
+        Table 2: "IPFIX G-PON Encapsulation Method PTI" Subregistry
+
+            ]]></artwork>
+          </figure></t>
+        </section>
+      </section>
+    </section>
+
+    <section anchor="Acknowledgements" title="Acknowledgements">
+      <t>The authors would like to thank Paul Aitken and Nuno André for
+      their review and valuable comments, and Xiao Chen, Jian Ping
+      Zhang, Jiale Li and Chongfeng Xie for the implementation and
+      validation.</t>
+    </section>
+
+    <section anchor="Implementation" title="Implementation Status">
+      <t>Note to the RFC-Editor: Please remove this section before
+      publishing.</t>
+
+      <section anchor="Huawei" title="Huawei MA5800T-X17">
+        <t>Huawei plans to implement the following IEs as part of a
+        production implementation in the VRP based MA5800T-X17 OLT
+        platform:</t>
+
+        <t><list style="symbols">
+            <t>ingressGponGemPortId</t>
+            <t>egressGponGemPortId</t>
+          </list></t>
+
+        <t>The implementation has been validated at IETF 125
+        hackathon.</t>
+      </section>
+    </section>
+
+    <section anchor="Security" title="Security Considerations">
+      <t>There exists no extra security considerations regarding
+      allocation of these new IPFIX IEs compared to <xref
+      target="RFC7012"/>.</t>
+
+      <t>The IEs described in this document export provider plane data
+      metrics on how frames are being forwarded within an Optical Access
+      Network. Applications and operators using the IEs described in
+      this document must evaluate the sensitivity of this information in
+      their implementation context, and apply the data-at-rest storage
+      guidance in Section 11.8 of <xref target="RFC7011"/> as
+      appropriate.</t>
+    </section>
+  </middle>
+
+  <back>
+    <references title="Normative References">
+      <?rfc include='reference.RFC.2119'?>
+
+      <?rfc include='reference.RFC.7011'?>
+
+      <?rfc include='reference.RFC.7012'?>
+
+      <?rfc include='reference.RFC.8126'?>
+
+      <?rfc include='reference.RFC.8174'?>
+
+
+      <reference anchor="itu-g9804-1"
+                 target="https://www.itu.int/rec/T-REC-G.9804.1">
+        <front>
+          <title>G.9804.1</title>
+          <author/>
+          <date month="November" year="2019"/>
+        </front>
+        <refcontent>ITU-T, International Telecommunication Union</refcontent>
+      </reference>
+
+      <reference anchor="itu-g9804-2"
+                 target="https://www.itu.int/rec/T-REC-G.9804.2">
+        <front>
+          <title>G.9804.2</title>
+          <author/>
+          <date month="September" year="2021"/>
+        </front>
+        <refcontent>ITU-T, International Telecommunication Union</refcontent>
+      </reference>
+
+      <reference anchor="itu-g984-3"
+                 target="https://www.itu.int/rec/T-REC-G.984.3">
+        <front>
+          <title>G.984.3</title>
+          <author/>
+          <date month="January" year="2014"/>
+        </front>
+        <refcontent>ITU-T, International Telecommunication Union</refcontent>
+      </reference>
+
+    </references>
+
+    <references title="Informative References">
+      <?rfc include='reference.RFC.5102'?>
+
+      <?rfc include='reference.RFC.7270'?>
+
+      <reference anchor="IANA-IPFIX"
+                 target="https://www.iana.org/assignments/ipfix/ipfix.xhtml">
+        <front>
+          <title>IANA, "IP Flow Information Export (IPFIX) Entities"</title>
+          <author/>
+          <date/>
+        </front>
+      </reference>
+    </references>
+
+    <section anchor="Encoding-Example" title="IPFIX Encoding Examples">
+      <t>This appendix represents an encoding for the newly
+      introduced IEs, for the example values in Table 3. The encoding
+      uses the following IEs, respectively: ingressGponGemPti,
+      egressGponGemPti, ingressGponGemPortId, egressGponGemPortId,
+      sourceMacAddress, and destinationMacAddress.
+      </t>
+
+      <t><figure>
+          <artwork><![CDATA[
+
++-------+------+-------+------+-------------------+-------------------+
+|Ingress|Egress|Ingress|Egress| Source            | Destination       |
+|GEM    |GEM   |GEM    |GEM   | Mac Address       | Mac Address       |
+|Port   |Port  |PTI    |PTI   | Mac Address       | Mac Address       |
++-------+------+-------+------+-------------------+-------------------+
+| 10    | 0    | 0     | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
++-------+------+-------+------+-------------------+-------------------+
+| 0     | 10   | 0     | 0    | 00:00:5E:00:53:02 | 00:00:5E:00:53:01 |
++-------+------+-------+------+-------------------+-------------------+
+| 20    | 0    | 100   | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
++-------+------+-------+------+-------------------+-------------------+
+| 0     | 20   | 0     | 100  | 00:00:5E:00:53:02 | 00:00:5E:00:53:01 |
++-------+------+-------+------+-------------------+-------------------+
+
+         Table 3: Two Ingress or Egress Observed GEM headers
+         and Their Associated MAC Adresses
+       ]]></artwork>
+        </figure></t>
+
+      <t>With encoding in Figure 3, the examples in Table 3 are
+      represented with the following IEs: &ldquo;=&gt;&rdquo; is used to
+      indicate which IE is mapped to a given information.</t>
+
+      <t><list style="symbols">
+
+         <t>Ingress GEM PTI =&gt; ingressGponGemPti (TBD1)</t>
+
+         <t>Egress GEM PTI =&gt; egressGponGemPti (TBD2)</t>
+
+         <t>Ingress GEM Port =&gt; ingressGponGemPortId (TBD3)</t>
+
+         <t>Egress GEM Port =&gt; egressGponGemPortId (TBD4)</t>
+
+         <t>Source Mac Address =&gt; sourceMacAddress (56)</t>
+
+         <t>Destination Mac Address =&gt; destinationMacAddress (80)
+         </t>
+       </list></t>
+
+       <t><figure>
+            <artwork><![CDATA[
+
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |          SET ID = 2           |       Length = 14             |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |      Template ID = 256        |      Field Count = 4          |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| ingressGponGemPti = TBD1    |      Field Length = 1         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| egressGponGemPti = TBD2     |      Field Length = 1         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| ingressGponGemPortId = TBD3 |      Field Length = 2         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| egressGponGemPortId = TBD4  |      Field Length = 2         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| sourceMacAddress = 56       |      Field Length = 2         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| destinationMacAddress = 80  |      Field Length = 2         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+     Figure 3: Template Record with Ingress and Egress GEM Port IDs
+     and GEM PTIs and Source and Destination MAC Addresses
+
+       ]]></artwork>
+        </figure></t>
+
+        <t>In this example, the Template ID is 256, which will be used
+        in the Data Record.</t>
+ 
+        <t>The data set is represented as follows:</t>
+
+        <figure>
+          <artwork><![CDATA[
+
+    0                   1                   2                   3
+    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |         SET ID = 256          |           Length = 32         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   | ingressGpon   | egressGpon    | ingressGponGemPortId = [10]   |
+   | GemPti = [0]  | GemPti = [0]  |                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   | egressGponGemPortId = [0]     | sourceMacAddress =            |
+   |                               | [00:00:5E:00:53:01]           |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   | destinationMacAddress =       |           Padding             |
+   | [00:00:5E:00:53:02]           |                               |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+     Figure 3: Data Record with Ingress and Egress GEM Port IDs
+     and GEM PTIs and Source and Destination MAC Addresses
+
+        ]]></artwork>
+      </figure>
+    </section>
+  </back>
+</rfc>
