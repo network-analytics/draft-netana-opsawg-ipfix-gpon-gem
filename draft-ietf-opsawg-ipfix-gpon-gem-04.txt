@@ -5,8 +5,8 @@
 OPSAWG                                                           T. Graf
 Internet-Draft                                                  Swisscom
 Intended status: Standards Track                                H. Zheng
-Expires: 31 January 2027                             Huawei Technologies
-                                                            30 July 2026
+Expires: 10 March 2027                               Huawei Technologies
+                                                        6 September 2026
 
 
   Export of Gigabit Passive Optical Network Encapsulation Method in IP
@@ -35,7 +35,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 31 January 2027.
+   This Internet-Draft will expire on 10 March 2027.
 
 Copyright Notice
 
@@ -53,9 +53,9 @@ Copyright Notice
 
 
 
-Graf & Zheng             Expires 31 January 2027                [Page 1]
+Graf & Zheng              Expires 10 March 2027                 [Page 1]
 
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
 
 
 Table of Contents
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Graf & Zheng             Expires 31 January 2027                [Page 2]
+Graf & Zheng              Expires 10 March 2027                 [Page 2]
 
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
 
 
                                GEM Frame
@@ -165,9 +165,9 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
 
 
 
-Graf & Zheng             Expires 31 January 2027                [Page 3]
+Graf & Zheng              Expires 10 March 2027                 [Page 3]
 
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
 
 
 2.  Terminology
@@ -221,9 +221,9 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
 
 
 
-Graf & Zheng             Expires 31 January 2027                [Page 4]
+Graf & Zheng              Expires 10 March 2027                 [Page 4]
 
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
 
 
    *  G-PON Encapsulation Method (GEM)
@@ -237,24 +237,26 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
    ingressGponGemPti
       3-bit GEM PTI content type field defined in Section 8.3.1 of
       [itu-g984-3] associated with ingress interface.  The values are
-      encoded in the 3 least significant bits of the IE.
+      encoded in decimal as described in Figure 1 in the 3 least
+      significant bits of the IE.
 
    egressGponGemPti
       3-bit GEM PTI content type field defined in Section 8.3.1 of
       [itu-g984-3] associated with egress interface.  The values are
-      encoded in the 3 least significant bits of the IE.
+      encoded in decimal as described in Figure 1 in the 3 least
+      significant bits of the IE.
 
    ingressGponGemPortId
       12-bit GEM Port-ID field defined in Section 8.3.1 of [itu-g984-3]
-      and XGEM Port-ID field in Section 9.1.2 of [itu-g9804-2]
-      associated with ingress interface.  The values are encoded in the
-      12 least significant bits of the IE.
+      and 16-bit XGEM Port-ID field in Section 9.1.2 of [itu-g9804-2]
+      associated with ingress interface.  For 12-bit GEM Port-ID, the
+      values are encoded in the 12 least significant bits of the IE.
 
    egressGponGemPortId
       12-bit GEM Port-ID field defined in Section 8.3.1 of [itu-g984-3]
-      and XGEM Port-ID field in Section 9.1.2 of [itu-g9804-2]
-      associated with egress interface.  The values are encoded in the
-      12 least significant bits of the IE.
+      and 16-bit XGEM Port-ID field in Section 9.1.2 of [itu-g9804-2]
+      associated with egress interface.  For 12-bit GEM Port-ID, the
+      values are encoded in the 12 least significant bits of the IE.
 
 4.  Sample Use Cases
 
@@ -263,24 +265,26 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
    sourceMacAddress (56), destinationMacAddress (80), ingressInterface
    (10), egressInterface (14) and forwardingStatus (89)[RFC5102]
    [RFC7270], and some existing counter information from [IANA-IPFIX]
-   providing answers to the following questions (among others):
+   provide answers to the following questions (among others):
 
    *  How many user or OAM data fragments are forwarded or dropped to
       which ONU on which egress interface and GEM Port-ID?
 
    *  If dropped, for which reasons?
 
+
+
+
+
+
+Graf & Zheng              Expires 10 March 2027                 [Page 5]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
+
    The received ONU frames on an OLT are mapped and forwarded depending
    on GEM Port-ID to a dot1qVlanId (243) and dot1qPriority (244)
    upstream to the provider network.
-
-
-
-
-Graf & Zheng             Expires 31 January 2027                [Page 5]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
 
 5.  IANA Considerations
 
@@ -327,23 +331,23 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
    Description:  Values for this Information Element are listed in the
       "G-PON Encapsulation Method PTI" subregistry, see [IANA-IPFIX].
 
+
+
+Graf & Zheng              Expires 10 March 2027                 [Page 6]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
+
    Abstract Data Type:  unsigned8
 
    Data Type Semantics:  identifier
-
-
-
-Graf & Zheng             Expires 31 January 2027                [Page 6]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
 
    Range:  The valid range is 0-7.
 
    Additional Information:  See the assigned types in [IPFIX G-PON
       Encapsulation Method PTI Subregistry] associated with ingress
-      interface.  The values are encoded in the 3 least significant bits
-      of the IE.
+      interface.  The values are encoded in decimal as described in
+      Figure 1 in the 3 least significant bits of the IE.
 
    Note to IANA:  Please replace [IPFIX G-PON Encapsulation Method PTI
       Subregistry] with the URL of the IANA subregistry.
@@ -367,8 +371,8 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
 
    Additional Information:  See the assigned types in [IPFIX G-PON
       Encapsulation Method PTI Subregistry] associated with egress
-      interface.  The values are encoded in the 3 least significant bits
-      of the IE.
+      interface.  The values are encoded in decimal as described in
+      Figure 1 in the 3 least significant bits of the IE.
 
    Note to IANA:  Please replace [IPFIX G-PON Encapsulation Method PTI
       Subregistry] with the URL of the IANA subregistry.
@@ -382,22 +386,23 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
    ElementID:  TBD3
 
    Description:  The 12-bit GEM Port-ID field defined in Section 8.3.1
-      of [itu-g984-3] and XGEM Port-ID field in Section 9.1.2
+
+
+
+Graf & Zheng              Expires 10 March 2027                 [Page 7]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
+
+      of [itu-g984-3] and 16-bit XGEM Port-ID field in Section 9.1.2
       [itu-g9804-2] associated with an ingress interface.
 
    Abstract Data Type:  unsigned16
 
-
-
-Graf & Zheng             Expires 31 January 2027                [Page 7]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
-
    Data Type Semantics:  identifier
 
-   Additional Information:  The values are encoded in the 12 least
-      significant bits of the IE.
+   Additional Information:  For GEM Port-ID, the values are encoded in
+      the 12 least significant bits of the IE.
 
    Reference:  [RFC-to-be]
 
@@ -415,7 +420,7 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
 
    Data Type Semantics:  identifier
 
-   Additional Information:  For GEM Port-ID the values are encoded in
+   Additional Information:  For GEM Port-ID, the values are encoded in
       the 12 least significant bits of the IE.
 
    Reference:  [RFC-to-be]
@@ -438,17 +443,16 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
    type fields into this registry.  Hence, keeping both registries in
    sync.
 
+
+
+Graf & Zheng              Expires 10 March 2027                 [Page 8]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
+
    Initial values in the registry are defined in Table 2 and reflect the
    3-bit GEM PTI content type field defined in Section 8.3.1 of
    [itu-g984-3].
-
-
-
-
-Graf & Zheng             Expires 31 January 2027                [Page 8]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
 
    +-------+----------------------------------------------------------+
    | Value |       GEM PTI Content Type Meaning         | Additional  |
@@ -474,6 +478,8 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
            Table 2: "IPFIX G-PON Encapsulation Method PTI" Subregistry
 
 
+                                  Figure 1
+
 6.  Acknowledgements
 
    The authors would like to thank Paul Aitken, Nuno André and the AI
@@ -492,19 +498,17 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
 
    *  ingressGponGemPortId
 
+
+
+
+Graf & Zheng              Expires 10 March 2027                 [Page 9]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
+
    *  egressGponGemPortId
 
    The implementation has been validated at IETF 125 hackathon.
-
-
-
-
-
-
-Graf & Zheng             Expires 31 January 2027                [Page 9]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
 
 8.  Security Considerations
 
@@ -514,7 +518,7 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
    The IEs described in this document export provider plane data metrics
    on how frames are being forwarded within an Optical Access Network.
    Applications and operators using the IEs described in this document
-   must evaluate the sensitivity of this information in their
+   MUST evaluate the sensitivity of this information in their
    implementation context, and apply the data-at-rest storage guidance
    in Section 11.8 of [RFC7011] as appropriate.
 
@@ -550,17 +554,18 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
               DOI 10.17487/RFC7012, September 2013,
               <https://www.rfc-editor.org/info/rfc7012>.
 
+
+
+
+Graf & Zheng              Expires 10 March 2027                [Page 10]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
+
    [RFC8126]  Cotton, M., Leiba, B., and T. Narten, "Guidelines for
               Writing an IANA Considerations Section in RFCs", BCP 26,
               RFC 8126, DOI 10.17487/RFC8126, June 2017,
               <https://www.rfc-editor.org/info/rfc8126>.
-
-
-
-Graf & Zheng             Expires 31 January 2027               [Page 10]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
 
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
@@ -598,29 +603,20 @@ Appendix A.  IPFIX Encoding Examples
  +-------+------+-------+------+-------------------+-------------------+
  | 10    | 0    | 0     | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
  +-------+------+-------+------+-------------------+-------------------+
- | 0     | 10   | 0     | 0    | 00:00:5E:00:53:02 | 00:00:5E:00:53:01 |
- +-------+------+-------+------+-------------------+-------------------+
- | 20    | 0    | 100   | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
- +-------+------+-------+------+-------------------+-------------------+
- | 0     | 20   | 0     | 100  | 00:00:5E:00:53:02 | 00:00:5E:00:53:01 |
- +-------+------+-------+------+-------------------+-------------------+
 
           Table 3: Two Ingress or Egress Observed GEM headers
           and Their Associated MAC Addresses
 
-
-
-
-
-
-Graf & Zheng             Expires 31 January 2027               [Page 11]
-
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
-
-
    With encoding in Figure 3, the examples in Table 3 are represented
    with the following IEs: “=>” is used to indicate which IE is mapped
    to a given information.
+
+
+
+Graf & Zheng              Expires 10 March 2027                [Page 11]
+
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
+
 
    *  Ingress GEM PTI => ingressGponGemPti (TBD1)
 
@@ -669,24 +665,34 @@ Internet-Draft           IPFIX Export G-PON GEM                July 2026
 
 
 
-Graf & Zheng             Expires 31 January 2027               [Page 12]
+
+
+
+
+Graf & Zheng              Expires 10 March 2027                [Page 12]
 
-Internet-Draft           IPFIX Export G-PON GEM                July 2026
+Internet-Draft           IPFIX Export G-PON GEM           September 2026
 
 
        0                   1                   2                   3
        0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-      |         SET ID = 256          |           Length = 32         |
+      |         SET ID = 256          |           Length = 24         |
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
       | ingressGpon   | egressGpon    | ingressGponGemPortId = [10]   |
       | GemPti = [0]  | GemPti = [0]  |                               |
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-      | egressGponGemPortId = [0]     | sourceMacAddress =            |
-      |                               | [00:00:5E:00:53:01]           |
+      | egressGponGemPortId = [0]     | sourceMacAddress (Bytes 0-1)  |
+      |                               | = [00:00]                     |
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-      | destinationMacAddress =       |           Padding             |
-      | [00:00:5E:00:53:02]           |                               |
+      | sourceMacAddress (Bytes 2-5) = [5E:00:53:01]                  |
+      |                                                               |
+      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+      | destinationMacAddress (Bytes 0-3) = [00:00:5E:00]             |
+      |                                                               |
+      +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+      | destinationMacAddress         |           Padding             |
+      | (Bytes 4-5) = [53:02]         |                               |
       +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
         Figure 4: Data Record with Ingress and Egress GEM Port IDs
@@ -719,10 +725,4 @@ Authors' Addresses
 
 
 
-
-
-
-
-
-
-Graf & Zheng             Expires 31 January 2027               [Page 13]
+Graf & Zheng              Expires 10 March 2027                [Page 13]
