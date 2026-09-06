@@ -599,9 +599,9 @@ Appendix A.  IPFIX Encoding Examples
  +-------+------+-------+------+-------------------+-------------------+
  |Ingress|Egress|Ingress|Egress| Source            | Destination       |
  |GEM    |GEM   |GEM    |GEM   | Mac Address       | Mac Address       |
- |Port   |Port  |PTI    |PTI   | Mac Address       | Mac Address       |
+ |PTI    |PTI   |Port   |Port  | Mac Address       | Mac Address       |
  +-------+------+-------+------+-------------------+-------------------+
- | 10    | 0    | 0     | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
+ | 0     | 0    | 10    | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
  +-------+------+-------+------+-------------------+-------------------+
 
           Table 3: Two Ingress or Egress Observed GEM headers
