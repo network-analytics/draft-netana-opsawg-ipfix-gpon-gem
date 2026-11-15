@@ -46,7 +46,7 @@
       </address>
     </author>
 
-    <date day="6" month="September" year="2026"/>
+    <date day="11" month="November" year="2026"/>
 
     <area>Operations and Management</area>
 
@@ -65,7 +65,7 @@
       <t>The G-PON Encapsulation Method (GEM) data plane header defined
       in Section 8.3.1 of <xref target="itu-g984-3"/> and XG-PON
       Encapsulation Method (XGEM) data plane header defined in
-      Section 9.1.2 of <xref target="itu-g9804-2"/> facilitates the
+      Section 9.1.2 of <xref target="itu-g9804-2"/> facilitate the
       framing, error control, encryption keying, payload type
 			identification and payload separation in the Optical Distribution
 			Network. It is being used in the Optical Distribution Network
@@ -76,10 +76,10 @@
 
       <t>IPFIX is widely applied in the broadband access domain to gain
       visibility into the forwarding and data plane. However, that
-      visibility is today constraint to the Ethernet, IP and application
-      transport properties of the data plane.</t>
+      visibility is today constrained to the Ethernet, IP and
+			application transport properties of the data plane.</t>
       
-      <t>This document specifies two IPFIX Information Elements (IEs)
+      <t>This document specifies four IPFIX Information Elements (IEs)
       to facilitate visibility in the GEM and XGEM data plane.</t>
 
       <t>Figure 1 shows the GEM frame, the GEM header and its
@@ -134,9 +134,9 @@ v                                                                  v
       ]]></artwork>
       </figure></t>
 
-      <t>These IEs are used to export the GEM respectively XGEM Port-ID
-			and PTI to enable the distinction between user service and user
-			and OAM application frames.</t>
+      <t>These IEs are used to export the GEM the Port-ID and with
+      XGEM the Port-ID and PTI to enable the distinction between user
+			service and user and OAM application frames.</t>
 
       <t>Some examples are provided in Appendix A.</t>
     </section>
@@ -184,7 +184,7 @@ v                                                                  v
 
           <t>Optical Line Termination (OLT)</t>
 
-          <t>Optical Network Termination (ONT)</t>
+          <t>Optical Network Terminal (ONT)</t>
 
           <t>Optical Network Unit (ONU)</t>
 
@@ -243,8 +243,8 @@ v                                                                  v
       egressGponGemPti (TBD2), ingressGponGemPortId (TBD3),
       egressGponGemPortId (TBD4), sourceMacAddress (56),
       destinationMacAddress (80), ingressInterface (10),
-      egressInterface (14) and forwardingStatus (89)<xref
-      target="RFC5102"/> <xref target="RFC7270"/>, and some existing
+      egressInterface (14) and forwardingStatus (89) <xref
+			target="RFC7270"/> <xref target="IANA-IPFIX"/>, and some existing
 			counter information from <xref target="IANA-IPFIX"/> provide
 			answers to the following questions (among others):</t>
 
@@ -274,10 +274,9 @@ v                                                                  v
 
       <section anchor="sec-new-ies"
                title="New IPFIX G-PON GEM Information Elements">
-        <t>This document requests IANA to add new IEs (<xref
-        target="sec-new-ies"/>) to the "IPFIX Information Elements"
-        registry <xref target="RFC7012"/> available at <xref
-        target="IANA-IPFIX"/>.</t>
+        <t>This document requests IANA to add new IEs to the "IPFIX
+				Information Elements" registry <xref target="RFC7012"/>
+				available at <xref target="IANA-IPFIX"/>.</t>
 
         <t>Table 1 lists the new G-PON GEM IEs:</t>
 
@@ -323,7 +322,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Description:</dt>
 
             <dd>Values for this Information Element are listed in the
-            "G-PON Encapsulation Method PTI" subregistry, see <xref
+            "IPFIX G-PON Encapsulation Method PTI" subregistry, see <xref
             target="IANA-IPFIX"/>.</dd>
           </dl>
 
@@ -356,8 +355,8 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
             <dt>Note to IANA:</dt>
 
-            <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-            Subregistry] with the URL of the IANA subregistry.</dd>            
+            <dd>Please replace [IPFIX G-PON Encapsulation Method PTI]
+						with the URL of the IANA subregistry.</dd>            
           </dl>
 
           <dl>
@@ -385,7 +384,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Description:</dt>
 
             <dd>Values for this Information Element are listed in the
-            "G-PON Encapsulation Method PTI" subregistry, see <xref
+            "IPFIX G-PON Encapsulation Method PTI" subregistry, see <xref
             target="IANA-IPFIX"/>.</dd>
           </dl>
 
@@ -448,8 +447,8 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
             <dd>The 12-bit GEM Port-ID field defined in Section 8.3.1 of
             <xref target="itu-g984-3"/> and 16-bit XGEM Port-ID field in
-            Section 9.1.2 <xref target="itu-g9804-2"/> associated with
-            an ingress interface.</dd>
+            Section 9.1.2 of <xref target="itu-g9804-2"/> associated
+						with an ingress interface.</dd>
           </dl>
 
           <dl>
@@ -483,7 +482,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           <dl>
             <dt>Name:</dt>
 
-            <dd>ingressGponGemPortId</dd>
+            <dd>egressGponGemPortId</dd>
           </dl>
 
           <dl>
@@ -528,7 +527,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
         </section>
 
         <section anchor="IANAgponGemPortPTISubregistry"
-             title="G-PON Encapsulation Method PTI Subregistry">
+             title="IPFIX G-PON Encapsulation Method PTI Subregistry">
           <t>This document requests IANA to create a new subregistry
           called "IPFIX G-PON Encapsulation Method PTI" under the
           "IPFIX Information Elements" registry <xref
@@ -552,29 +551,31 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           and reflect the 3-bit GEM PTI content type field defined in
           Section 8.3.1 of <xref target="itu-g984-3"/>.</t>
 
+          <t>The registry cannot be extended. Only "Reserved" values can
+					be updated in future.</t>
+
           <t><figure anchor="IANAgponGemPortPTISubregistryFigure">
             <artwork><![CDATA[
 
-+-------+----------------------------------------------------------+
-| Value |       GEM PTI Content Type Meaning         | Additional  |
-|       |                                            | Information |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
+| Value |       GEM PTI Content Type Meaning         |  Reference  |
++-------+--------------------------------------------+-------------+
 |    0  | User data fragment, not the end of a frame | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    1  | User data fragment, end of a frame         | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    2  | Reserved                                   | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    3  | Reserved                                   | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    4  | GEM OAM, not the end of a frame            | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    5  | GEM OAM, end of a frame                    | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    6  | Reserved                                   | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 |    7  | Reserved                                   | [RFC-to-be] |
-+-------+----------------------------------------------------------+
++-------+--------------------------------------------+-------------+
 
         Table 2: "IPFIX G-PON Encapsulation Method PTI" Subregistry
 
@@ -615,11 +616,12 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
       allocation of these new IPFIX IEs compared to <xref
       target="RFC7012"/>.</t>
 
-      <t>The IEs described in this document export provider plane data
-      metrics on how frames are being forwarded within an Optical Access
-      Network. Applications and operators using the IEs described in
-      this document MUST evaluate the sensitivity of this information in
-      their implementation context, and apply the data-at-rest storage
+      <t>The IEs described in this document export
+			subscriber-identifying provider plane data metrics on how frames
+			are being forwarded within an Optical Acces Network. Applications
+			and operators using the IEs described in this document MUST
+			evaluate the sensitivity of this information in their
+			implementation context, and apply the data-at-rest storage
       guidance in Section 11.8 of <xref target="RFC7011"/> as
       appropriate.</t>
     </section>
@@ -671,14 +673,13 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
     </references>
 
     <references title="Informative References">
-      <?rfc include='reference.RFC.5102'?>
 
       <?rfc include='reference.RFC.7270'?>
 
       <reference anchor="IANA-IPFIX"
                  target="https://www.iana.org/assignments/ipfix/ipfix.xhtml">
         <front>
-          <title>IANA, "IP Flow Information Export (IPFIX) Entities"</title>
+          <title>IANA, IP Flow Information Export (IPFIX) Entities</title>
           <author/>
           <date/>
         </front>
@@ -699,7 +700,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 +-------+------+-------+------+-------------------+-------------------+
 |Ingress|Egress|Ingress|Egress| Source            | Destination       |
 |GEM    |GEM   |GEM    |GEM   | Mac Address       | Mac Address       |
-|PTI    |PTI   |Port   |Port  | Mac Address       | Mac Address       |
+|PTI    |PTI   |Port   |Port  |                   |                   |
 +-------+------+-------+------+-------------------+-------------------+
 | 0     | 0    | 10    | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
 +-------+------+-------+------+-------------------+-------------------+
