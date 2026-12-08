@@ -134,9 +134,9 @@ v                                                                  v
       ]]></artwork>
       </figure></t>
 
-      <t>These IEs are used to export with GEM the Port-ID and with
-      XGEM the Port-ID and PTI to enable the distinction between user
-			service and user and OAM application frames.</t>
+      <t>These IEs are used to export the Port-ID for GEM, and both the
+			Port-ID and PTI for XGEM, enabling the distinction between user
+			service and OAM application frames.</t>
 
       <t>Some examples are provided in Appendix A.</t>
     </section>

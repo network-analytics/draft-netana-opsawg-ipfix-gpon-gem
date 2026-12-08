@@ -153,9 +153,9 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 
      Figure 2: G.9804.2 XGEM header and frame structure
 
-   These IEs are used to export with GEM the Port-ID and with XGEM the
-   Port-ID and PTI to enable the distinction between user service and
-   user and OAM application frames.
+   These IEs are used to export the Port-ID for GEM, and both the Port-
+   ID and PTI for XGEM, enabling the distinction between user service
+   and OAM application frames.
 
    Some examples are provided in Appendix A.
 
