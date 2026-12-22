@@ -721,7 +721,7 @@ Appendix A.  IPFIX Encoding Examples
 
    *  Destination Mac Address => destinationMacAddress (80)
 
-   *  Egress VLAN => dot1qVlanId (243))
+   *  Egress VLAN => dot1qVlanId (243)
 
 
 
@@ -760,10 +760,10 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    In this example, the Template ID is 256, which will be used in the
    Data Record.
 
-   The data set is represented as follows:
-
-
-
+   The data set is represented as follows (where Length = 24 octets
+   includes the 4-octet Set Header, the 18-octet Data Record, and 2
+   octets of padding for 32-bit alignment per Section 3.3.1 of
+   [RFC7011]):
 
 
 
