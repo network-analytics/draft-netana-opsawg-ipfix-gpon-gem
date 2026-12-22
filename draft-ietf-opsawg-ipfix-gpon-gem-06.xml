@@ -54,9 +54,10 @@
 
     <abstract>
       <t>This document introduces new IP Flow Information Export (IPFIX)
-      Information Elements to identify a set of G-PON Encapsulation
-      Method entities in the Passive Optical Transport of
-      the Optical Distribution Network.</t>
+      Information Elements to identify G-PON Encapsulation Method (GEM)
+			and 10G/Higher-Speed PON Encapsulation Method (XGEM) entities in
+			the Passive Optical Transport of the Optical Distribution Network.
+			</t>
     </abstract>
   </front>
 
@@ -138,7 +139,7 @@ v                                                                  v
 			the PTI for GEM. For GEM, the PTI enables the distinction between
 			user service and OAM application frames, whereas XGEM
 			distinguishes OAM traffic via dedicated XGEM Port-IDs and
-			indicates fragmentation via the Last Fragment (LF) bit.</t>
+			indicates fragmentation via the Last Fragment bit.</t>
 
       <t>Some examples are provided in Appendix A.</t>
     </section>
@@ -209,7 +210,7 @@ v                                                                  v
 			Encapsulation Method (XGEM) header fields observed at a Passive
 			Optical Network (PON) interface. Normative definitions and IANA
 			registration details for each IE are provided in <xref
-			target="sec-new-ies"/>Section 5.1.
+			target="sec-new-ies"/>.
 			
         <list style="hanging">
           <t hangText="ingressGponGemPti"><vspace blankLines="0"/> The
@@ -229,7 +230,7 @@ v                                                                  v
 				
       <section anchor="OC" title="Operational Considerations">
 			
-        <section title="Interface Scoping">
+        <section anchor="Interface-Scoping" title="Interface Scoping">
 			    <t>GEM and XGEM Port-IDs are unique only within the scope of a
 					single PON port on an Optical Line Terminal (OLT). To uniquely
 					identify a GEM or XGEM port, Collectors MUST interpret
@@ -238,7 +239,7 @@ v                                                                  v
 					with egressInterface (IE 14) <xref target="IANA-IPFIX"/>.</t>
         </section>
 
-        <section title="Non-PON Interfaces">
+        <section anchor="Non-PON-Interfaces" title="Non-PON Interfaces">
 			    <t>On an OLT, traffic typically traverses a PON interface on
 					one side and a non-PON network interface (such as an Ethernet
 					uplink) on the other. Because 0 is both a valid GEM/XGEM
@@ -250,7 +251,8 @@ v                                                                  v
 					IEs for downstream traffic.</t>
         </section>
 
-        <section title="PTI Granularity and Flow Keys">			
+        <section anchor="PTI-Granularity-Flow-Keys"
+				title="PTI Granularity and Flow Keys">			
 			    <t>In GEM, a single upper-layer frame may be segmented across
 					multiple fragments, with intermediate fragments carrying PTI 0
 					(or 4 for GEM OAM) and the final fragment carrying PTI 1 (or 5
@@ -498,8 +500,10 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           <dl>
             <dt>Additional Information:</dt>
 
-            <dd>For GEM Port-ID, the values are encoded in the 12 least
-						significant bits of the IE.</dd>        
+            <dd>For a 12-bit GEM Port-ID, the value is carried in the 12
+						least significant bits of the unsigned16 IE, with the 4 most
+						significant bits set to zero. For a 16-bit XGEM Port-ID,
+						all 16 bits of the IE are used.</dd>        
           </dl>
 
           <dl>
@@ -547,8 +551,10 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           <dl>
             <dt>Additional Information:</dt>
 
-            <dd>For GEM Port-ID, the values are encoded in the 12 least
-						significant bits of the IE.</dd>
+            <dd>For a 12-bit GEM Port-ID, the value is carried in the 12
+						least significant bits of the unsigned16 IE, with the 4 most
+						significant bits set to zero. For a 16-bit XGEM Port-ID,
+						all 16 bits of the IE are used.</dd>
           </dl>
 
           <dl>
@@ -731,6 +737,8 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
       <?rfc include='reference.RFC.6973'?>
 
+      <?rfc include='reference.RFC.7042'?>
+
       <?rfc include='reference.RFC.7270'?>
 
       <?rfc include='reference.RFC.7942'?>
@@ -746,74 +754,80 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
     </references>
 
     <section anchor="Encoding-Example" title="IPFIX Encoding Examples">
-      <t>This appendix represents an encoding for the newly
-      introduced IEs, for the example values in Table 3. The encoding
-      uses the following IEs, respectively: ingressGponGemPti,
-      egressGponGemPti, ingressGponGemPortId, egressGponGemPortId,
-      sourceMacAddress, and destinationMacAddress.
-      </t>
+      <t>This appendix provides an example IPFIX encoding for an
+			upstream flow observed at an OLT PON ingress interface and
+			forwarded toward an Ethernet uplink with IEEE 802.1Q VLAN tagging,
+			using the values in Table 3. Following <xref
+			target="Non-PON-Interfaces"/> and <xref
+			target="Sample-Use-Cases"/>, a direction-specific Template is used
+			that includes the ingress GEM IEs alongside the egress Ethernet
+			and VLAN IEs: ingressGponGemPti, ingressGponGemPortId,
+			sourceMacAddress, destinationMacAddress, dot1qVlanId, and
+			dot1qPriority. The source and destination MAC addresses
+			(00:00:5E:00:53:01 and 00:00:5E:00:53:02) are documentation values
+			taken from Section 2.1.2 of <xref target="RFC7042"/>.</t>
 
       <t><figure>
           <artwork><![CDATA[
 
-+-------+------+-------+------+-------------------+-------------------+
-|Ingress|Egress|Ingress|Egress| Source            | Destination       |
-|GEM    |GEM   |GEM    |GEM   | Mac Address       | Mac Address       |
-|PTI    |PTI   |Port   |Port  |                   |                   |
-+-------+------+-------+------+-------------------+-------------------+
-| 0     | 0    | 10    | 0    | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 |
-+-------+------+-------+------+-------------------+-------------------+
++-------+--------+-------------------+-------------------+------+-----+
+|Ingress|Ingress | Source            | Destination       |Egress|Egr. |
+|GEM PTI|GEM Port| MAC Address       | MAC Address       |VLAN  |Prio.|
++-------+--------+-------------------+-------------------+------+-----+
+| 1     | 10     | 00:00:5E:00:53:01 | 00:00:5E:00:53:02 | 100  | 3   |
++-------+--------+-------------------+-------------------+------+-----+
 
-         Table 3: Example Observed GEM Header Fields
-         and Associated MAC Addresses
+       Table 3: Example Upstream Observed GEM Header Fields and
+              Egress Ethernet/VLAN Forwarding Attributes
+
        ]]></artwork>
         </figure></t>
 
       <t>With encoding in Figure 3, the examples in Table 3 are
-      represented with the following IEs: &ldquo;=&gt;&rdquo; is used to
+      represented with the following IEs: "=&gt;" is used to
       indicate which IE is mapped to a given information.</t>
 
       <t><list style="symbols">
 
          <t>Ingress GEM PTI =&gt; ingressGponGemPti (TBD1)</t>
 
-         <t>Egress GEM PTI =&gt; egressGponGemPti (TBD2)</t>
-
          <t>Ingress GEM Port =&gt; ingressGponGemPortId (TBD3)</t>
-
-         <t>Egress GEM Port =&gt; egressGponGemPortId (TBD4)</t>
 
          <t>Source Mac Address =&gt; sourceMacAddress (56)</t>
 
-         <t>Destination Mac Address =&gt; destinationMacAddress (80)
-         </t>
+         <t>Destination Mac Address =&gt; destinationMacAddress (80)</t>
+
+         <t>Egress VLAN =&gt; dot1qVlanId (243))</t>
+
+         <t>Egress Priority =&gt; dot1qPriority (244)</t>
+
        </list></t>
 
        <t><figure>
             <artwork><![CDATA[
-
     0                   1                   2                   3
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |          SET ID = 2           |       Length = 32             |
+   |          SET ID = 2           |          Length = 32          |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |      Template ID = 256        |      Field Count = 6          |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |0| ingressGponGemPti = TBD1    |      Field Length = 1         |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |0| egressGponGemPti = TBD2     |      Field Length = 1         |
-   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |0| ingressGponGemPortId = TBD3 |      Field Length = 2         |
-   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |0| egressGponGemPortId = TBD4  |      Field Length = 2         |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |0| sourceMacAddress = 56       |      Field Length = 6         |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |0| destinationMacAddress = 80  |      Field Length = 6         |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| dot1qVlanId = 243           |      Field Length = 2         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   |0| dot1qPriority = 244         |      Field Length = 1         |
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
-     Figure 3: Template Record with Ingress and Egress GEM Port IDs
-     and GEM PTIs and Source and Destination MAC Addresses
+     Figure 3: Template Record with Ingress GEM PTI, Ingress GEM
+        Port-ID, Source and Destination MAC Addresses, and Egress
+                        VLAN ID and Priority
 
        ]]></artwork>
         </figure></t>
@@ -829,26 +843,27 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
     0                   1                   2                   3
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |         SET ID = 256          |           Length = 24         |
+   |         SET ID = 256          |          Length = 24          |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   | ingressGpon   | egressGpon    | ingressGponGemPortId = [10]   |
-   | GemPti = [0]  | GemPti = [0]  |                               |
+   | ingressGpon   | ingressGponGemPortId = [10]   | sourceMac     |
+   | GemPti = [1]  |                               | (Byte 0) =[00]|
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   | egressGponGemPortId = [0]     | sourceMacAddress (Bytes 0-1)  |
-   |                               | = [00:00]                     |
-   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   | sourceMacAddress (Bytes 2-5) = [5E:00:53:01]                  |
+   | sourceMacAddress (Bytes 1-4) = [00:5E:00:53]                  |
    |                                                               |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   | destinationMacAddress (Bytes 0-3) = [00:00:5E:00]             |
-   |                                                               |
+   | sourceMac     | destinationMacAddress (Bytes 0-2)             |
+   | (Byte 5) =[01]| = [00:00:5E]                                  |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   | destinationMacAddress         |           Padding             |
-   | (Bytes 4-5) = [53:02]         |                               |
+   | destinationMacAddress (Bytes 3-5) = [00:53:02]| dot1qVlanId   |
+   |                                               | (Byte 0) =[00]|
+   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+   | dot1qVlanId   | dot1qPriority |           Padding             |
+   | (Byte 1) =[64]| = [3]         |                               |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
-     Figure 4: Data Record with Ingress and Egress GEM Port IDs
-     and GEM PTIs and Source and Destination MAC Addresses
+     Figure 4: Data Record with Ingress GEM PTI, Ingress GEM
+        Port-ID, Source and Destination MAC Addresses, and Egress
+                        VLAN ID and Priority
 
         ]]></artwork>
       </figure>
