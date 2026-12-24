@@ -371,7 +371,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 						in Section 8.3.1 of <xref target="itu-g984-3"/> associated
 						with an ingress interface. Values are listed in the
 						"IPFIX G-PON Encapsulation Method PTI (Values TBD1 and
-						TBD2)" Subregistry, see <xref target="IANA-IPFIX"/>.</dd>
+						TBD2)" Registry, see <xref target="IANA-IPFIX"/>.</dd>
           </dl>
 
           <dl>
@@ -396,14 +396,14 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Additional Information:</dt>
 
             <dd>See the assigned types in [IPFIX G-PON Encapsulation
-						Method PTI Subregistry]. The 3-bit PTI value is carried in
+						Method PTI Registry]. The 3-bit PTI value is carried in
 						the 3 least significant bits of the IE, with the 5 most
 						significant bits set to zero.</dd>
 
             <dt>Note to IANA:</dt>
 
             <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-						Subregistry] with the URL of the IANA Subregistry.</dd>            
+						Registry] with the URL of the IANA Registry.</dd>            
           </dl>
 
           <dl>
@@ -434,7 +434,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 						in Section 8.3.1 of <xref target="itu-g984-3"/> associated
 						with an egress interface. Values are listed in the
 						"IPFIX G-PON Encapsulation Method PTI (Values TBD1 and
-						TBD2)" Subregistry, see <xref target="IANA-IPFIX"/>.</dd>
+						TBD2)" Registry, see <xref target="IANA-IPFIX"/>.</dd>
           </dl>
 
           <dl>
@@ -459,14 +459,14 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Additional Information:</dt>
 
             <dd>See the assigned types in [IPFIX G-PON Encapsulation
-						Method PTI Subregistry]. The 3-bit PTI value is carried in
+						Method PTI Registry]. The 3-bit PTI value is carried in
 						the 3 least significant bits of the IE, with the 5 most
 						significant bits set to zero.</dd>
 
             <dt>Note to IANA:</dt>
 
             <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-						Subregistry] with the URL of the IANA Subregistry.</dd>            
+						Registry] with the URL of the IANA Registry.</dd>            
           </dl>
 
           <dl>
@@ -590,12 +590,12 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           </dl>
         </section>
 
-        <section anchor="IANAgponGemPortPTISubregistry"
-             title="IPFIX G-PON Encapsulation Method PTI Subregistry">
+        <section anchor="IANAgponGemPortPTIRegistry"
+             title="IPFIX G-PON Encapsulation Method PTI Registry">
 
           <t>IANA is requested to create a new Registry named "IPFIX
 					G-PON Encapsulation Method PTI (Values TBD1 and TBD2)" within
-					the "IP Flow Information Export (IPFIX) Entities" Registry
+					the "IP Flow Information Export (IPFIX) Entities" registry
 					group <xref target="RFC7012"/> <xref target="RFC9710"/> at
 					<xref target="IANA-IPFIX"/>, with the following parameters:
 					</t>

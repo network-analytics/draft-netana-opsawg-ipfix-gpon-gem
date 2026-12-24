@@ -74,7 +74,7 @@ Table of Contents
        5.1.2.  egressGponGemPti  . . . . . . . . . . . . . . . . . .   8
        5.1.3.  ingressGponGemPortId  . . . . . . . . . . . . . . . .   8
        5.1.4.  egressGponGemPortId . . . . . . . . . . . . . . . . .   9
-       5.1.5.  IPFIX G-PON Encapsulation Method PTI Subregistry  . .   9
+       5.1.5.  IPFIX G-PON Encapsulation Method PTI Registry . . . .   9
    6.  Acknowledgements  . . . . . . . . . . . . . . . . . . . . . .  11
    7.  Implementation Status . . . . . . . . . . . . . . . . . . . .  11
      7.1.  Huawei MA5800T-X17  . . . . . . . . . . . . . . . . . . .  11
@@ -373,7 +373,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    Description:  The 3-bit GEM Payload Type Indicator (PTI) field
       defined in Section 8.3.1 of [itu-g984-3] associated with an
       ingress interface.  Values are listed in the "IPFIX G-PON
-      Encapsulation Method PTI (Values TBD1 and TBD2)" Subregistry, see
+      Encapsulation Method PTI (Values TBD1 and TBD2)" Registry, see
       [IANA-IPFIX].
 
    Abstract Data Type:  unsigned8
@@ -383,7 +383,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    Range:  The valid range is 0-7.
 
    Additional Information:  See the assigned types in [IPFIX G-PON
-      Encapsulation Method PTI Subregistry].  The 3-bit PTI value is
+      Encapsulation Method PTI Registry].  The 3-bit PTI value is
       carried in the 3 least significant bits of the IE, with the 5 most
       significant bits set to zero.
 
@@ -395,7 +395,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 
 
    Note to IANA:  Please replace [IPFIX G-PON Encapsulation Method PTI
-      Subregistry] with the URL of the IANA Subregistry.
+      Registry] with the URL of the IANA Registry.
 
    Reference:  [RFC-to-be]
 
@@ -408,7 +408,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    Description:  The 3-bit GEM Payload Type Indicator (PTI) field
       defined in Section 8.3.1 of [itu-g984-3] associated with an egress
       interface.  Values are listed in the "IPFIX G-PON Encapsulation
-      Method PTI (Values TBD1 and TBD2)" Subregistry, see [IANA-IPFIX].
+      Method PTI (Values TBD1 and TBD2)" Registry, see [IANA-IPFIX].
 
    Abstract Data Type:  unsigned8
 
@@ -417,12 +417,12 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    Range:  The valid range is 0-7.
 
    Additional Information:  See the assigned types in [IPFIX G-PON
-      Encapsulation Method PTI Subregistry].  The 3-bit PTI value is
+      Encapsulation Method PTI Registry].  The 3-bit PTI value is
       carried in the 3 least significant bits of the IE, with the 5 most
       significant bits set to zero.
 
    Note to IANA:  Please replace [IPFIX G-PON Encapsulation Method PTI
-      Subregistry] with the URL of the IANA Subregistry.
+      Registry] with the URL of the IANA Registry.
 
    Reference:  [RFC-to-be]
 
@@ -480,11 +480,11 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 
    Reference:  [RFC-to-be]
 
-5.1.5.  IPFIX G-PON Encapsulation Method PTI Subregistry
+5.1.5.  IPFIX G-PON Encapsulation Method PTI Registry
 
    IANA is requested to create a new Registry named "IPFIX G-PON
    Encapsulation Method PTI (Values TBD1 and TBD2)" within the "IP Flow
-   Information Export (IPFIX) Entities" Registry group [RFC7012]
+   Information Export (IPFIX) Entities" registry group [RFC7012]
    [RFC9710] at [IANA-IPFIX], with the following parameters:
 
    *  Registration Procedure: Expert Review (Section 4.5 of [RFC8126])
