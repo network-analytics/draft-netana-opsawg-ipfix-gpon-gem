@@ -321,7 +321,7 @@ v                                                                  v
       <section anchor="sec-new-ies"
                title="New IPFIX G-PON GEM Information Elements">
         <t>This document requests IANA to add new IEs to the "IPFIX
-				Information Elements" registry <xref target="RFC7012"/>
+				Information Elements" Registry <xref target="RFC7012"/>
 				available at <xref target="IANA-IPFIX"/>.</t>
 
         <t>Table 1 lists the new G-PON GEM IEs:</t>
@@ -371,7 +371,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 						in Section 8.3.1 of <xref target="itu-g984-3"/> associated
 						with an ingress interface. Values are listed in the
 						"IPFIX G-PON Encapsulation Method PTI (Values TBD1 and
-						TBD2)" subregistry, see <xref target="IANA-IPFIX"/>.</dd>
+						TBD2)" Subregistry, see <xref target="IANA-IPFIX"/>.</dd>
           </dl>
 
           <dl>
@@ -403,7 +403,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Note to IANA:</dt>
 
             <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-						Subregistry] with the URL of the IANA subregistry.</dd>            
+						Subregistry] with the URL of the IANA Subregistry.</dd>            
           </dl>
 
           <dl>
@@ -434,7 +434,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 						in Section 8.3.1 of <xref target="itu-g984-3"/> associated
 						with an egress interface. Values are listed in the
 						"IPFIX G-PON Encapsulation Method PTI (Values TBD1 and
-						TBD2)" subregistry, see <xref target="IANA-IPFIX"/>.</dd>
+						TBD2)" Subregistry, see <xref target="IANA-IPFIX"/>.</dd>
           </dl>
 
           <dl>
@@ -466,7 +466,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Note to IANA:</dt>
 
             <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-						Subregistry] with the URL of the IANA subregistry.</dd>            
+						Subregistry] with the URL of the IANA Subregistry.</dd>            
           </dl>
 
           <dl>
@@ -593,9 +593,9 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
         <section anchor="IANAgponGemPortPTISubregistry"
              title="IPFIX G-PON Encapsulation Method PTI Subregistry">
 
-          <t>IANA is requested to create a new registry named "IPFIX
+          <t>IANA is requested to create a new Registry named "IPFIX
 					G-PON Encapsulation Method PTI (Values TBD1 and TBD2)" within
-					the "IP Flow Information Export (IPFIX) Entities" registry
+					the "IP Flow Information Export (IPFIX) Entities" Registry
 					group <xref target="RFC7012"/> <xref target="RFC9710"/> at
 					<xref target="IANA-IPFIX"/>, with the following parameters:
 					</t>
@@ -603,15 +603,15 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           <t><list style="symbols">
     
              <t>Registration Procedure: Expert Review (Section 4.5 of
-						 <xref target="RFC8126"/></t>
+						 <xref target="RFC8126"/>)</t>
     
              <t>Reference: [RFC-to-be], Section 8.3.1 of <xref
 					   target="itu-g984-3"/></t>
 
            </list></t>
 		
-          <t>Because the GEM PTI field is 3 bits wide, the registry
-					spans the fixed range 0–7 and cannot be extended beyond 7.</t>
+          <t>Because the GEM PTI field is 3 bits wide, the Registry
+					spans the fixed range 0-7 and cannot be extended beyond 7.</t>
 
           <t>Initial entries are listed in Table 2 and match the 3-bit
 					GEM PTI content types in Section 8.3.1 of <xref
@@ -622,7 +622,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 					(Section 4.5 of <xref target="RFC8126"/>) if ITU-T assigns
 					those codepoints in a future revision of G.984.3.</t>
 
-          <t>Designated experts for this registry should be
+          <t>Designated experts for this Registry should be
 					knowledgeable about the G-PON Encapsulation Method and apply
 					the general IPFIX designated expert guidelines in Sections
 					4.7, 5.1, and 7 of <xref target="RFC7013"/>. Specifically,

@@ -341,7 +341,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 5.1.  New IPFIX G-PON GEM Information Elements
 
    This document requests IANA to add new IEs to the "IPFIX Information
-   Elements" registry [RFC7012] available at [IANA-IPFIX].
+   Elements" Registry [RFC7012] available at [IANA-IPFIX].
 
    Table 1 lists the new G-PON GEM IEs:
 
@@ -373,7 +373,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    Description:  The 3-bit GEM Payload Type Indicator (PTI) field
       defined in Section 8.3.1 of [itu-g984-3] associated with an
       ingress interface.  Values are listed in the "IPFIX G-PON
-      Encapsulation Method PTI (Values TBD1 and TBD2)" subregistry, see
+      Encapsulation Method PTI (Values TBD1 and TBD2)" Subregistry, see
       [IANA-IPFIX].
 
    Abstract Data Type:  unsigned8
@@ -395,7 +395,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 
 
    Note to IANA:  Please replace [IPFIX G-PON Encapsulation Method PTI
-      Subregistry] with the URL of the IANA subregistry.
+      Subregistry] with the URL of the IANA Subregistry.
 
    Reference:  [RFC-to-be]
 
@@ -408,7 +408,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    Description:  The 3-bit GEM Payload Type Indicator (PTI) field
       defined in Section 8.3.1 of [itu-g984-3] associated with an egress
       interface.  Values are listed in the "IPFIX G-PON Encapsulation
-      Method PTI (Values TBD1 and TBD2)" subregistry, see [IANA-IPFIX].
+      Method PTI (Values TBD1 and TBD2)" Subregistry, see [IANA-IPFIX].
 
    Abstract Data Type:  unsigned8
 
@@ -422,7 +422,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
       significant bits set to zero.
 
    Note to IANA:  Please replace [IPFIX G-PON Encapsulation Method PTI
-      Subregistry] with the URL of the IANA subregistry.
+      Subregistry] with the URL of the IANA Subregistry.
 
    Reference:  [RFC-to-be]
 
@@ -482,17 +482,17 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 
 5.1.5.  IPFIX G-PON Encapsulation Method PTI Subregistry
 
-   IANA is requested to create a new registry named "IPFIX G-PON
+   IANA is requested to create a new Registry named "IPFIX G-PON
    Encapsulation Method PTI (Values TBD1 and TBD2)" within the "IP Flow
-   Information Export (IPFIX) Entities" registry group [RFC7012]
+   Information Export (IPFIX) Entities" Registry group [RFC7012]
    [RFC9710] at [IANA-IPFIX], with the following parameters:
 
-   *  Registration Procedure: Expert Review (Section 4.5 of [RFC8126]
+   *  Registration Procedure: Expert Review (Section 4.5 of [RFC8126])
 
    *  Reference: [RFC-to-be], Section 8.3.1 of [itu-g984-3]
 
-   Because the GEM PTI field is 3 bits wide, the registry spans the
-   fixed range 0–7 and cannot be extended beyond 7.
+   Because the GEM PTI field is 3 bits wide, the Registry spans the
+   fixed range 0-7 and cannot be extended beyond 7.
 
    Initial entries are listed in Table 2 and match the 3-bit GEM PTI
    content types in Section 8.3.1 of [itu-g984-3].
@@ -510,7 +510,7 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    the future under the Expert Review policy (Section 4.5 of [RFC8126])
    if ITU-T assigns those codepoints in a future revision of G.984.3.
 
-   Designated experts for this registry should be knowledgeable about
+   Designated experts for this Registry should be knowledgeable about
    the G-PON Encapsulation Method and apply the general IPFIX designated
    expert guidelines in Sections 4.7, 5.1, and 7 of [RFC7013].
    Specifically, experts should track ITU-T G.984.3 updates and verify
