@@ -241,7 +241,7 @@ v                                                                  v
 					(IE 14) <xref target="IANA-IPFIX"/> in any Template that
 					exports egressGponGemPortId (or scope it via an Options
 					Template Record). Collectors MUST interpret each Port-ID
-					together with it corresponding interface identifier.</t>
+					together with its corresponding interface identifier.</t>
         </section>
 
         <section anchor="Non-PON-Interfaces" title="Non-PON Interfaces">
@@ -596,8 +596,9 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
           <t>IANA is requested to create a new registry named "IPFIX
 					G-PON Encapsulation Method PTI (Values TBD1 and TBD2)" within
 					the "IP Flow Information Export (IPFIX) Entities" registry
-					group <xref target="RFC7012"/> at <xref target="IANA-IPFIX"/>,
-					with the following parameters:</t>
+					group <xref target="RFC7012"/> <xref target="RFC9710"/> at
+					<xref target="IANA-IPFIX"/>, with the following parameters:
+					</t>
 
           <t><list style="symbols">
     
@@ -609,7 +610,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
            </list></t>
 		
-          <t>Because the GEM PTI field is 3 bits wide, the subregistry
+          <t>Because the GEM PTI field is 3 bits wide, the registry
 					spans the fixed range 0–7 and cannot be extended beyond 7.</t>
 
           <t>Initial entries are listed in Table 2 and match the 3-bit
@@ -845,17 +846,17 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
       <t><list style="symbols">
 
-         <t>Ingress Interface => ingressInterface (10)</t>
+         <t>Ingress Interface =&gt; ingressInterface (10)</t>
 
          <t>Ingress GEM PTI =&gt; ingressGponGemPti (TBD1)</t>
 
          <t>Ingress GEM Port =&gt; ingressGponGemPortId (TBD3)</t>
 
-         <t>Source Mac Address =&gt; sourceMacAddress (56)</t>
+         <t>Source MAC Address =&gt; sourceMacAddress (56)</t>
 
-         <t>Destination Mac Address =&gt; destinationMacAddress (80)</t>
+         <t>Destination MAC Address =&gt; destinationMacAddress (80)</t>
 
-         <t>Post-Observation Point VLAN => postDot1qVlanId (254)</t>
+         <t>Post-Observation Point VLAN =&gt; postDot1qVlanId (254)</t>
 
        </list></t>
 

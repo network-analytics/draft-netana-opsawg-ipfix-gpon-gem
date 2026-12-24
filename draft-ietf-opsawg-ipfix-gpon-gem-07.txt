@@ -261,8 +261,8 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
    scope it via an Options Template Record), and MUST include
    egressInterface (IE 14) [IANA-IPFIX] in any Template that exports
    egressGponGemPortId (or scope it via an Options Template Record).
-   Collectors MUST interpret each Port-ID together with it corresponding
-   interface identifier.
+   Collectors MUST interpret each Port-ID together with its
+   corresponding interface identifier.
 
 3.1.2.  Non-PON Interfaces
 
@@ -484,14 +484,14 @@ Internet-Draft           IPFIX Export G-PON GEM            December 2026
 
    IANA is requested to create a new registry named "IPFIX G-PON
    Encapsulation Method PTI (Values TBD1 and TBD2)" within the "IP Flow
-   Information Export (IPFIX) Entities" registry group [RFC7012] at
-   [IANA-IPFIX], with the following parameters:
+   Information Export (IPFIX) Entities" registry group [RFC7012]
+   [RFC9710] at [IANA-IPFIX], with the following parameters:
 
    *  Registration Procedure: Expert Review (Section 4.5 of [RFC8126]
 
    *  Reference: [RFC-to-be], Section 8.3.1 of [itu-g984-3]
 
-   Because the GEM PTI field is 3 bits wide, the subregistry spans the
+   Because the GEM PTI field is 3 bits wide, the registry spans the
    fixed range 0–7 and cannot be extended beyond 7.
 
    Initial entries are listed in Table 2 and match the 3-bit GEM PTI
@@ -771,9 +771,9 @@ Appendix A.  IPFIX Encoding Examples
 
    *  Ingress GEM Port => ingressGponGemPortId (TBD3)
 
-   *  Source Mac Address => sourceMacAddress (56)
+   *  Source MAC Address => sourceMacAddress (56)
 
-   *  Destination Mac Address => destinationMacAddress (80)
+   *  Destination MAC Address => destinationMacAddress (80)
 
    *  Post-Observation Point VLAN => postDot1qVlanId (254)
 
