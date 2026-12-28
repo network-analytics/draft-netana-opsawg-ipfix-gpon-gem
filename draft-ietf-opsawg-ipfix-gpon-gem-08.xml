@@ -403,7 +403,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Note to IANA:</dt>
 
             <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-						Registry] with the URL of the IANA Registry.</dd>            
+						Registry] with the URL of the IANA registry.</dd>            
           </dl>
 
           <dl>
@@ -466,7 +466,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
             <dt>Note to IANA:</dt>
 
             <dd>Please replace [IPFIX G-PON Encapsulation Method PTI
-						Registry] with the URL of the IANA Registry.</dd>            
+						Registry] with the URL of the IANA registry.</dd>            
           </dl>
 
           <dl>
@@ -610,7 +610,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
            </list></t>
 		
-          <t>Because the GEM PTI field is 3 bits wide, the Registry
+          <t>Because the GEM PTI field is 3 bits wide, the registry
 					spans the fixed range 0-7 and cannot be extended beyond 7.</t>
 
           <t>Initial entries are listed in Table 2 and match the 3-bit
@@ -622,7 +622,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 					(Section 4.5 of <xref target="RFC8126"/>) if ITU-T assigns
 					those codepoints in a future revision of G.984.3.</t>
 
-          <t>Designated experts for this Registry should be
+          <t>Designated experts for this registry should be
 					knowledgeable about the G-PON Encapsulation Method and apply
 					the general IPFIX designated expert guidelines in Sections
 					4.7, 5.1, and 7 of <xref target="RFC7013"/>. Specifically,
@@ -884,7 +884,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
        Figure 3: Template Record with Ingress Interface, Ingress GEM
         PTI, Ingress GEM Port-ID, Source and Destination MAC Addresses,
-                         and Post-Observation VLAN ID
+                      and Post-Observation Point VLAN ID
 
        ]]></artwork>
         </figure></t>
@@ -927,7 +927,7 @@ Table 1: New G-PON GEM IEs in the "IPFIX Information Elements" Registry
 
         Figure 4: Data Record with Ingress Interface, Ingress GEM PTI,
          Ingress GEM Port-ID, Source and Destination MAC Addresses,
-                         and Post-Observation VLAN ID
+                      and Post-Observation Point VLAN ID
 
         ]]></artwork>
       </figure>
